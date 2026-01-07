@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piano Keyboard</title>
+    <style>
+        /* Global Box Sizing for easier layout management */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Req 1: Center the entire keyboard on the viewport */
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f4; /* Neutral background for contrast */
+            font-family: sans-serif;
+        }
+
+        #keyboard {
+            background-color: #333;
+            border: 1px solid black;
+            /* Req 2: Border radius for keyboard */
+            border-radius: 15px;
+            /* Added a subtle shadow to the keyboard case for depth */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            
+            /* Responsive width: keyboard takes up 90% of screen width, max 800px */
+            width: 90vw; 
+            max-width: 1000px; 
+            
+            padding: 60px 20px 30px 20px; /* Reduced top padding slightly for better visual balance */
+            position: relative;
+        }
+
+        #keypad {
+            /* Req 3: Keypad always fills 100% of available width */
+            width: 100%;
+            display: flex;
+            position: relative;
+            /* Removed the red background for a more realistic look */
+        }
+
+        /* --- White Keys --- */
+        .whiteKey {
+            height: 240px;
+            /* Req 3: Use flex to distribute width evenly */
+            flex: 1; 
+            background-color: white;
+            border: 1px solid #bbb;
+            /* Req 2: Border radius for keys (rounded bottoms) */
+            border-radius: 0 0 5px 5px;
+            
+            /* Req 7: Inset shadow for depth */
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.1);
+            
+            /* Req 5: Smooth transition */
+            transition: all 0.1s ease;
+
+            /* Req 6: Flexbox for Label Positioning */
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 10px;
+            font-size: 10px;
+            color: #777;
+            user-select: none; /* Prevents text selection while clicking */
+        }
+
+        /* Req 4: Visual feedback (White) */
+        .whiteKey:hover {
+            background-color: #f0f0f0;
+            /* Req 7: Pressed effect (change shadow and slight transform) */
+            box-shadow: inset 0 -2px 5px rgba(0,0,0,0.2);
+            transform: translateY(2px); 
+        }
+
+        /* --- Black Keys --- */
+        .blackKey {
+            height: 140px;
+            width: 24px; /* Keeping fixed width for black keys is standard, but they sit between flexed white keys */
+            background-color: black;
+            border: 1px solid black;
+            
+            /* Positioning logic from original code */
+            margin: 0 -12px; /* Adjusted slightly for better centering over the cracks */
+            z-index: 2;
+            
+            /* Req 2: Border radius */
+            border-radius: 0 0 3px 3px;
+            
+            /* Req 7: Drop shadow */
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            
+            /* Req 5: Smooth transition */
+            transition: all 0.1s ease;
+
+            /* Req 6: Label Styling */
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8px;
+            font-size: 9px;
+            color: #ccc;
+            user-select: none;
+        }
+
+        /* Req 4: Visual feedback (Black) */
+        .blackKey:hover {
+            background-color: #333;
+            /* Req 7: Pressed effect */
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            transform: translateY(2px);
+        }
+
+    </style>
+</head>
+<body>
+    <div id="keyboard">
+        <div id="keypad">            
+            <div class="whiteKey">C</div>
+            <div class="blackKey">C#</div>
+            <div class="whiteKey">D</div>
+            <div class="blackKey">Eb</div>
+            <div class="whiteKey">E</div>            
+            <div class="whiteKey">F</div>
+            <div class="blackKey">F#</div>
+            <div class="whiteKey">G</div>
+            <div class="blackKey">G#</div>
+            <div class="whiteKey">A</div>
+            <div class="blackKey">Bb</div>            
+            <div class="whiteKey">B</div>
+            
+            <div class="whiteKey">C</div>
+            <div class="blackKey">C#</div>
+            <div class="whiteKey">D</div>
+            <div class="blackKey">Eb</div>
+            <div class="whiteKey">E</div>            
+            <div class="whiteKey">F</div>
+            <div class="blackKey">F#</div>
+            <div class="whiteKey">G</div>
+            <div class="blackKey">G#</div>
+            <div class="whiteKey">A</div>
+            <div class="blackKey">Bb</div>            
+            <div class="whiteKey">B</div>
+
+            <div class="whiteKey">C</div>
+            <div class="blackKey">C#</div>
+            <div class="whiteKey">D</div>
+            <div class="blackKey">Eb</div>
+            <div class="whiteKey">E</div>            
+            <div class="whiteKey">F</div>
+            <div class="blackKey">F#</div>
+            <div class="whiteKey">G</div>
+            <div class="blackKey">G#</div>
+            <div class="whiteKey">A</div>
+            <div class="blackKey">Bb</div>            
+            <div class="whiteKey">B</div>
+
+            <div class="whiteKey">C</div>
+            <div class="blackKey">C#</div>
+            <div class="whiteKey">D</div>
+            <div class="blackKey">Eb</div>
+            <div class="whiteKey">E</div>            
+            <div class="whiteKey">F</div>
+            <div class="blackKey">F#</div>
+            <div class="whiteKey">G</div>
+            <div class="blackKey">G#</div>
+            <div class="whiteKey">A</div>
+            <div class="blackKey">Bb</div>            
+            <div class="whiteKey">B</div>
+            
+            <div class="whiteKey">C</div>                       
+            <div class="whiteKey">D</div>
+        </div>
+    </div>
+</body>
+</html>
