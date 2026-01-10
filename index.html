@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Chart Visualization</title>
+    <meta name="description"
+        content="An interactive chart visualization with multiple data series, smoothing, tooltips, and customizable themes">
+    <link href="styles/style.css" rel="stylesheet" type="text/css">
+</head>
+
+<body data-theme="dark">
+    <div class="app-container">
+        <header class="header">
+            <h1>Interactive Chart Visualization</h1>
+            <div class="theme-selector">
+                <label for="themeSelect">Theme:</label>
+                <select id="themeSelect">
+                    <option value="dark">Dark Mode</option>
+                    <option value="light">Light Mode</option>
+                    <option value="high-contrast">High Contrast</option>
+                </select>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="chart-container">
+                <canvas id="chartCanvas" width="900" height="500"></canvas>
+                <div id="tooltip" class="tooltip"></div>
+            </div>
+
+            <aside class="stats-panel">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card" id="statSeries1">
+                        <h3>Series 1 <span class="series-dot series1"></span></h3>
+                        <div class="stat-item">
+                            <span>Current:</span>
+                            <span id="current1">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Min:</span>
+                            <span id="min1">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Max:</span>
+                            <span id="max1">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Average:</span>
+                            <span id="avg1">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Trend:</span>
+                            <span id="trend1" class="trend">--</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="statSeries2">
+                        <h3>Series 2 <span class="series-dot series2"></span></h3>
+                        <div class="stat-item">
+                            <span>Current:</span>
+                            <span id="current2">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Min:</span>
+                            <span id="min2">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Max:</span>
+                            <span id="max2">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Average:</span>
+                            <span id="avg2">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Trend:</span>
+                            <span id="trend2" class="trend">--</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="statSeries3">
+                        <h3>Series 3 <span class="series-dot series3"></span></h3>
+                        <div class="stat-item">
+                            <span>Current:</span>
+                            <span id="current3">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Min:</span>
+                            <span id="min3">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Max:</span>
+                            <span id="max3">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Average:</span>
+                            <span id="avg3">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Trend:</span>
+                            <span id="trend3" class="trend">--</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <h3>Animation</h3>
+                <div class="control-row">
+                    <button id="playPauseBtn" class="btn btn-primary">
+                        <span id="playPauseIcon">⏸</span> Pause
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary">↻ Reset</button>
+                </div>
+                <div class="control-row">
+                    <label for="speedSlider">Speed:</label>
+                    <input type="range" id="speedSlider" min="100" max="2000" value="1000" step="100">
+                    <span id="speedValue">1000ms</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Data Range</h3>
+                <div class="control-row">
+                    <label for="minSlider">Min:</label>
+                    <input type="range" id="minSlider" min="0" max="300" value="0" step="10">
+                    <span id="minValue">0</span>
+                </div>
+                <div class="control-row">
+                    <label for="maxSlider">Max:</label>
+                    <input type="range" id="maxSlider" min="100" max="500" value="500" step="10">
+                    <span id="maxValue">500</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Display Options</h3>
+                <div class="control-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="gridToggle" checked>
+                        Show Grid Lines
+                    </label>
+                </div>
+                <div class="control-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="smoothToggle">
+                        Enable Smoothing
+                    </label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Chart Type</h3>
+                <div class="chart-type-buttons">
+                    <button id="lineBtn" class="btn btn-chart active">Line</button>
+                    <button id="barBtn" class="btn btn-chart">Bar</button>
+                    <button id="areaBtn" class="btn btn-chart">Area</button>
+                    <button id="scatterBtn" class="btn btn-chart">Scatter</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Export</h3>
+                <button id="exportBtn" class="btn btn-export">📥 Export PNG</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/chart.js" type="text/javascript"></script>
+</body>
+
+</html>
